@@ -1,0 +1,36 @@
+# TEST FIXTURE ONLY. Never use these example approvals or component claims for real devices.
+[device]
+name = "InfusionPump-X400"
+firmware_version = "4.2.1"
+fda_submission_type = "510(k) Traditional"
+qmsr_effective_date = "2026-02-03"
+
+[[components]]
+purl = "pkg:generic/busybox@1.36.1"
+support_level = "active"
+end_of_support_date = "2029-12-31"
+clinical_disposition = "No patient safety impact; AWK applet disabled or unreachable in clinical runtime"
+
+[[components]]
+purl = "pkg:generic/openssl@3.0.15"
+support_level = "active"
+end_of_support_date = "2028-09-07"
+clinical_disposition = "LTS branch monitored via continuous postmarket VEX triage"
+
+[[components]]
+purl = "pkg:generic/zlib@1.3.1"
+support_level = "active"
+end_of_support_date = "2030-06-30"
+clinical_disposition = "Telemetry compression library; verified via Build-ID call graph"
+
+[[components]]
+purl = "pkg:generic/libxml2@2.12.7"
+support_level = "limited"
+end_of_support_date = "2027-12-31"
+clinical_disposition = "Legacy HL7 parser scheduled for migration in v4.3.0"
+
+[[kev_override]]
+cve_id = "CVE-2024-3094"
+approver = "EXAMPLE ONLY — synthetic test approver"
+approved_at = "2026-02-04T09:15:00Z"
+rationale = "Synthetic test fixture only; not a real clinical or security approval."
