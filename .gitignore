@@ -1,0 +1,17 @@
+/target
+/vexgate-out
+*.sqlite
+*.db
+*.cg.bin
+
+# Local sensitive inputs and artifacts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite-*
+*.db-*
+/firmware/
+/debugfs/

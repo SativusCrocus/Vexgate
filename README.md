@@ -14,7 +14,7 @@
 
 </div>
 
-> **Repository bootstrap:** this page documents the supplied Vexgate v0.1.0 source tree. Source import and CI execution are still pending in this repository. The commands below apply to the supplied implementation, not to a documentation-only checkout.
+> **Status:** Vexgate v0.1.0 is an early release. See [Linux CI](https://github.com/SativusCrocus/Vexgate/actions/workflows/ci.yml) for build and test results. Passing CI does not certify production readiness or regulatory compliance.
 
 ## Why Vexgate?
 
@@ -128,11 +128,11 @@ vexgate lint --estar --openvex vexgate-out/openvex.json \
 - A SHA-256 checksum detects corruption; it does not establish origin, prevent rewriting or replace a signed evidence chain.
 - Build-ID matching is not a substitute for independently authenticated build provenance.
 - KEV overrides are records in a local configuration, not cryptographically verified approvals.
-- Treat sample SBOM, symbol and lifecycle data as illustrative only. Never reuse example sign-offs for real devices.
+- The sample SBOM, CVE-to-symbol mappings and lifecycle records are synthetic or illustrative, not validated vulnerability intelligence. Never use them to clear real findings or reuse example sign-offs for real devices.
 - Keep proprietary firmware, debug binaries, symbol databases and customer evidence out of public repositories. Review untrusted archives in isolation.
 
 ## Development and license
 
-The supplied manifest declares Apache-2.0. The original archive did not include a standalone license text. Verify licensing before redistribution. No benchmark, CI pass or formal soundness guarantee is asserted here.
+Licensed under [Apache-2.0](LICENSE). No benchmark or formal soundness guarantee is asserted here.
 
 <p align="center"><sub>VEXGATE / FIRMWARE SECURITY ENGINEERING / EVIDENCE FIRST</sub></p>
