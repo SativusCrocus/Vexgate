@@ -10,11 +10,23 @@
 
 **Local-first firmware reachability analysis and vulnerability evidence compilation.**
 
-[Architecture](#architecture) · [Decision policy](#decision-policy) · [Quickstart](#quickstart) · [Outputs](#outputs) · [Trust boundaries](#trust-boundaries)
+[Browser workspace](#browser-evidence-workspace) · [Architecture](#architecture) · [Decision policy](#decision-policy) · [Quickstart](#quickstart) · [Outputs](#outputs) · [Trust boundaries](#trust-boundaries)
 
 </div>
 
 > **Status:** Vexgate v0.1.0 is an early release. See [Linux CI](https://github.com/SativusCrocus/Vexgate/actions/workflows/ci.yml) for build and test results. Passing CI does not certify production readiness or regulatory compliance.
+
+## Browser evidence workspace
+
+The redesigned [Vexgate workspace](web/index.html) runs without a framework, CDN, external scripts or a server-side upload API. It imports OpenVEX 0.2.0, CycloneDX JSON and native eSTAR CSV artifacts, offers searchable review queues and session notes, and downloads explicitly unverified review summaries. The animated pipeline is illustrative; the browser does not run the firmware compiler.
+
+Run locally from the repository root:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open `http://127.0.0.1:8000` in your browser. For real reachability evidence, execute the Rust CLI and import its outputs. No browser-generated decision, sign-off, estimate or sample is a regulatory submission. Pro pricing is a planning estimate only; billing is not connected.
 
 ## Why Vexgate?
 
