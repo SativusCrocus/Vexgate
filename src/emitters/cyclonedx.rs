@@ -1,6 +1,5 @@
 use crate::emitters::openvex::OpenVexDocument;
 use anyhow::{Context, Result};
-use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
@@ -242,7 +241,7 @@ pub fn translate_openvex_to_cyclonedx(
         serial_number: format!("urn:uuid:{}", Uuid::new_v4()),
         version: 1,
         metadata: CdxMetadata {
-            timestamp: Utc::now().to_rfc3339(),
+            timestamp: crate::current_timestamp(),
             tools: CdxTools {
                 components: vec![CdxToolComponent {
                     component_type: "application".to_string(),

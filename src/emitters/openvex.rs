@@ -1,7 +1,6 @@
 use crate::inventory::BinaryRecord;
 use crate::soundness::{OpenVexJustification, OpenVexStatus, TriageFinding};
 use anyhow::{Context, Result};
-use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fs;
@@ -65,7 +64,7 @@ pub fn build_openvex(
     binaries: &[BinaryRecord],
     author: &str,
 ) -> OpenVexDocument {
-    let now = Utc::now().to_rfc3339();
+    let now = crate::current_timestamp();
     let doc_uuid = Uuid::new_v4();
 
     // Aggregate primary firmware hashes (BSI TR-03183-2 SHA-256 & SHA-512)

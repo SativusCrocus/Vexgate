@@ -2,7 +2,7 @@ use anyhow::{bail, Context, Result};
 use bzip2::read::BzDecoder;
 use flate2::read::GzDecoder;
 use object::elf;
-use object::read::elf::ElfFile;
+use object::read::elf::{Dyn, ElfFile};
 use object::{Architecture, Endianness, Object};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256, Sha512};
@@ -190,7 +190,7 @@ fn extract_elf_dynamic_info(bytes: &[u8], logical_path: &str) -> (Vec<String>, O
         if let Ok(Some((dyn_entries, str_idx))) = elf64.elf_section_table().dynamic(e, bytes) {
             if let Ok(strings) = elf64.elf_section_table().strings(e, bytes, str_idx) {
                 for entry in dyn_entries {
-                    let tag = entry.d_tag.get(e) as u32;
+                    let tag = entry.d_tag(e);
                     let val = entry.d_val.get(e);
                     if tag == elf::DT_NEEDED {
                         if let Ok(name_bytes) = strings.get(val as u32) {
@@ -216,7 +216,7 @@ fn extract_elf_dynamic_info(bytes: &[u8], logical_path: &str) -> (Vec<String>, O
         if let Ok(Some((dyn_entries, str_idx))) = elf32.elf_section_table().dynamic(e, bytes) {
             if let Ok(strings) = elf32.elf_section_table().strings(e, bytes, str_idx) {
                 for entry in dyn_entries {
-                    let tag = entry.d_tag.get(e);
+                    let tag = entry.d_tag(e);
                     let val = entry.d_val.get(e);
                     if tag == elf::DT_NEEDED {
                         if let Ok(name_bytes) = strings.get(val) {

@@ -796,7 +796,7 @@ fn inspect_relocations_and_vtables(
                 }
                 let raw_type = match reloc.flags() {
                     object::RelocationFlags::Elf { r_type } => r_type,
-                    _ => 0,
+                    _ => elf::RelocationType(0),
                 };
                 if matches!(
                     raw_type,
@@ -825,7 +825,7 @@ fn inspect_relocations_and_vtables(
                 }
                 let raw_type = match reloc.flags() {
                     object::RelocationFlags::Elf { r_type } => r_type,
-                    _ => 0,
+                    _ => elf::RelocationType(0),
                 };
 
                 // PIE RELATIVE relocations store target function address in r_addend
