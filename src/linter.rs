@@ -6,7 +6,7 @@ use crate::emitters::openvex::{
 };
 use crate::soundness::FdaLifecycleConfig;
 use anyhow::{Context, Result};
-use chrono::NaiveDate;
+use time::{macros::format_description, Date};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
@@ -112,7 +112,7 @@ pub fn run_lint(
                     });
                 }
                 Some(date_str) => {
-                    if NaiveDate::parse_from_str(date_str, "%Y-%m-%d").is_err() {
+                    if Date::parse(date_str, format_description!("[year]-[month]-[day]")).is_err() {
                         diagnostics.push(LintDiagnostic {
                             code: "ESTAR-004".to_string(),
                             severity: LintSeverity::Error,

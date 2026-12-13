@@ -3,7 +3,6 @@ use crate::inventory::BinaryRecord;
 use crate::soundness::{evaluate_cve, FdaLifecycleConfig, TriageFinding};
 use crate::symdb::SymDb;
 use anyhow::{bail, Context, Result};
-use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::fs;
@@ -29,7 +28,7 @@ impl FirmwareCallGraphDigest {
     ) -> Self {
         Self {
             schema_version: 1,
-            created_at: Utc::now().to_rfc3339(),
+            created_at: crate::current_timestamp(),
             rootfs_label,
             binaries,
             callgraph,
